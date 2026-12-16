@@ -34,8 +34,9 @@ collections:
     sortable_fields: [date, title, category]
     view_filters:
       - { label: 임시저장, field: draft, pattern: true }
-      - { label: cloud, field: category, pattern: cloud }
-      - { label: ai, field: category, pattern: ai }
+      - { label: 클라우드, field: category, pattern: cloud }
+      - { label: 알고리즘, field: category, pattern: algorithm }
+      - { label: 네이버에서 옮긴 글, field: source, pattern: naver }
     fields:
       - { name: title, label: 제목, widget: string }
       - name: slug
@@ -48,11 +49,21 @@ collections:
         label: 카테고리
         widget: select
         default: dev
-        options: [dev, cloud, ai, cs, oss, log]
+        options:
+          - { label: 클라우드, value: cloud }
+          - { label: 개발, value: dev }
+          - { label: "Java · Spring", value: java }
+          - { label: "알고리즘 · 자료구조", value: algorithm }
+          - { label: "CS · 수학", value: cs }
+          - { label: "보안 · 해킹", value: security }
+          - { label: "취업 · 대외활동", value: career }
+          - { label: 독후감, value: book }
+          - { label: 이것저것, value: log }
       - { name: tags, label: "태그 (쉼표로 구분)", widget: list, required: false, default: [] }
       - { name: summary, label: 요약, widget: text, required: false, hint: "목록과 검색 결과에 보이는 한두 문장" }
       - { name: cover, label: 커버 이미지, widget: image, required: false }
       - { name: draft, label: "임시저장 (켜면 사이트에 안 보임)", widget: boolean, default: false, required: false }
+      - { name: source, label: "원문 주소 (옮겨온 글일 때)", widget: string, required: false }
       - { name: body, label: 본문, widget: markdown }
 
   # ───────── 프로젝트: content/projects/*.md ─────────

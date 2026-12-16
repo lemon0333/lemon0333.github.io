@@ -3,7 +3,7 @@ import WorkCard from "@/components/WorkCard";
 import PostCard from "@/components/PostCard";
 import AboutResume from "@/components/AboutResume";
 import { ArrowRight, GitHubIcon, MailIcon } from "@/components/Icons";
-import { getAbout, getPosts, getProfile, getProjects } from "@/lib/content";
+import { categoryLabel, getAbout, getPosts, getProfile, getProjects } from "@/lib/content";
 import { href, t, type Lang } from "@/lib/i18n";
 
 export default function HomeView({ lang }: { lang: Lang }) {
@@ -101,7 +101,7 @@ export default function HomeView({ lang }: { lang: Lang }) {
         {posts.length ? (
           <div className="post-grid">
             {posts.map((p) => (
-              <PostCard key={p.slug} p={p} readLabel={d.blog.read} />
+              <PostCard key={p.slug} p={p} readLabel={d.blog.read} catName={categoryLabel(p.category, lang)} />
             ))}
           </div>
         ) : (

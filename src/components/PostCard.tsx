@@ -4,11 +4,11 @@ import { ArrowRight } from "./Icons";
 
 export type PostSummary = Omit<Post, "html">;
 
-export default function PostCard({ p, readLabel = "읽기" }: { p: PostSummary; readLabel?: string }) {
+export default function PostCard({ p, readLabel = "읽기", catName }: { p: PostSummary; readLabel?: string; catName?: string }) {
   return (
     <Link href={`/blog/${p.slug}/`} className="post-card">
       <div className="top">
-        <span className="tag sm green">{p.category}</span>
+        <span className="tag sm green">{catName ?? p.category}</span>
         <span>{p.date}</span>
       </div>
       <h3>{p.title}</h3>
