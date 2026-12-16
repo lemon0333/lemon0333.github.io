@@ -21,7 +21,8 @@ type Dated = { title: string; date: string };
 export type About = {
   stats: { value: string; label: string }[];
   skills: { group: string; items: string[] }[];
-  experience: { org: string; role: string; period: string; points: string[] }[];
+  services: { title: string; desc: string; items: string[] };
+  experience: { org: string; role: string; period: string; note?: string; points: string[] }[];
   oss: { name: string; count: number; desc: string }[];
   awards: Dated[];
   activities: Dated[];
@@ -100,6 +101,8 @@ export type Project = {
   summary: string;
   stack: string[];
   cover?: string;
+  color: string;
+  mark: string;
   github?: string;
   link?: string;
   featured: boolean;
@@ -119,6 +122,8 @@ export function getProjects(): Project[] {
       summary: String(data.summary ?? ""),
       stack: (data.stack as string[]) ?? [],
       cover: data.cover ? String(data.cover) : undefined,
+      color: String(data.color ?? "#2f4bff"),
+      mark: String(data.mark ?? data.title ?? slug),
       github: data.github ? String(data.github) : undefined,
       link: data.link ? String(data.link) : undefined,
       featured: Boolean(data.featured),

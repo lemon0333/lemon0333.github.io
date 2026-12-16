@@ -1,36 +1,35 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Archivo, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { profile } from "@/lib/content";
 
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const display = Archivo({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800", "900"] });
+const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 const SITE = "https://lemon0333.github.io";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: `${profile.kr} · ${profile.name}`, template: `%s · ${profile.kr}` },
+  title: { default: `${profile.kr} — ${profile.tagline}`, template: `%s · ${profile.kr}` },
   description: profile.bio,
-  openGraph: { title: `${profile.kr} · ${profile.name}`, description: profile.tagline, url: SITE, type: "website", locale: "ko_KR" },
+  openGraph: { title: `${profile.kr} — ${profile.tagline}`, description: profile.bio, url: SITE, type: "website", locale: "ko_KR" },
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
 };
 
-// 첫 페인트 전에 테마를 적용해 깜빡임 방지
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`;
+export const viewport = { themeColor: "#f4f3ee" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" suppressHydrationWarning className={mono.variable}>
+    <html lang="ko" className={`${display.variable} ${grotesk.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
       </head>
       <body>
-        <a className="skip" href="#main">본문으로 건너뛰기</a>
-        <Header handle={profile.handle} />
-        <main id="main" className="container">{children}</main>
+        <a className="skip" href="#main">본문으로 바로가기</a>
+        <Header kr={profile.kr} email={profile.email} />
+        <main id="main">{children}</main>
         <Footer />
       </body>
     </html>

@@ -5,7 +5,7 @@ export default function Portfolio() {
   return (
     <>
       <meta httpEquiv="refresh" content="0; url=/projects/" />
-      <p className="empty">
+      <p className="wrap empty">
         moved → <a href="/projects/">/projects</a>
       </p>
     </>
