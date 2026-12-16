@@ -13,9 +13,9 @@
   --lemon: #ffd23f;
   --dark: #121214;
   --radius: 22px;
-  --display: var(--font-display), "Archivo", "Pretendard Variable", sans-serif;
-  --grotesk: var(--font-grotesk), "Pretendard Variable", sans-serif;
-  --sans: var(--font-grotesk), "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --display: "Archivo", "Pretendard Variable", sans-serif;
+  --grotesk: "Space Grotesk", "Pretendard Variable", sans-serif;
+  --sans: "Space Grotesk", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
