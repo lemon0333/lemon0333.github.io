@@ -17,7 +17,7 @@ function Badge({ text }: { text: string }) {
         <defs>
           <path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
         </defs>
-        <text fontSize="10" fontWeight="700" fontFamily="var(--font-grotesk)">
+        <text fontSize="10" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
           <textPath href="#circle" textLength="286" lengthAdjust="spacing">{text}</textPath>
         </text>
       </svg>

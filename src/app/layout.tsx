@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
-import { Archivo, Space_Grotesk } from "next/font/google";
+import "@fontsource/archivo/500.css";
+import "@fontsource/archivo/700.css";
+import "@fontsource/archivo/800.css";
+import "@fontsource/archivo/900.css";
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { profile } from "@/lib/content";
 
-const display = Archivo({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800", "900"] });
-const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-
+// 폰트는 @fontsource 로 저장소에 포함 (빌드 중 구글 폰트 다운로드 실패 방지)
 const SITE = "https://lemon0333.github.io";
 
 export const metadata: Metadata = {
@@ -22,7 +27,7 @@ export const viewport = { themeColor: "#f4f3ee" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${display.variable} ${grotesk.variable}`}>
+    <html lang="ko">
       <head>
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
       </head>
