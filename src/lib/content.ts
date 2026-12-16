@@ -77,6 +77,7 @@ export type Post = {
   tags: string[];
   summary: string;
   cover?: string;
+  source?: string;
   draft: boolean;
   readingMinutes: number;
   html: string;
@@ -92,6 +93,7 @@ export function getPosts(): Post[] {
       tags: (data.tags as string[]) ?? [],
       summary: String(data.summary ?? ""),
       cover: data.cover ? String(data.cover) : undefined,
+      source: data.source ? String(data.source) : undefined,
       draft: Boolean(data.draft),
       readingMinutes: Math.max(1, Math.round(content.length / 700)),
       html: md.parse(content) as string,
@@ -150,11 +152,16 @@ function readProjects(dir: string): Project[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export const categories = [
-  { id: "dev", desc: "개발 기록 · 트러블슈팅" },
-  { id: "cloud", desc: "AWS · 인프라 · 쿠버네티스" },
-  { id: "ai", desc: "LLM · 에이전트 · RAG" },
-  { id: "cs", desc: "컴퓨터 사이언스 기초" },
-  { id: "oss", desc: "오픈소스 기여기" },
-  { id: "log", desc: "회고 · 일상 기록" },
+/** 블로그 카테고리 (네이버 블로그 카테고리를 묶어 정리). label 은 언어별 표시 이름 */
+export const categories: { id: string; label: Record<Lang, string> }[] = [
+  { id: "cloud", label: { ko: "클라우드", en: "Cloud", ja: "クラウド" } },
+  { id: "dev", label: { ko: "개발", en: "Dev", ja: "開発" } },
+  { id: "java", label: { ko: "Java · Spring", en: "Java · Spring", ja: "Java · Spring" } },
+  { id: "algorithm", label: { ko: "알고리즘 · 자료구조", en: "Algorithms", ja: "アルゴリズム" } },
+  { id: "cs", label: { ko: "CS · 수학", en: "CS · Math", ja: "CS · 数学" } },
+  { id: "security", label: { ko: "보안 · 해킹", en: "Security", ja: "セキュリティ" } },
+  { id: "career", label: { ko: "취업 · 대외활동", en: "Career", ja: "キャリア" } },
+  { id: "book", label: { ko: "독후감", en: "Books", ja: "読書" } },
+  { id: "log", label: { ko: "이것저것", en: "Misc", ja: "その他" } },
 ];
+export const categoryLabel = (id: string, lang: Lang = "ko") => categories.find((c) => c.id === id)?.label[lang] ?? id;

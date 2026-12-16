@@ -14,7 +14,14 @@ export default function BlogView({ lang }: { lang: Lang }) {
         {d.note && <p className="tag lemon" style={{ display: "inline-block", marginTop: 14 }}>{d.note}</p>}
       </header>
       <section className="block" style={{ paddingTop: 40 }}>
-        <BlogList posts={posts} categories={categories} readLabel={d.read} emptyLabel={d.emptyCat} />
+        <BlogList
+          posts={posts}
+          categories={categories.map((c) => ({ id: c.id, name: c.label[lang] }))}
+          readLabel={d.read}
+          emptyLabel={d.emptyCat}
+          allLabel={d.allCat}
+          moreLabel={d.more}
+        />
       </section>
     </div>
   );
