@@ -1,36 +1,43 @@
-import Link from "next/link";
-import { profile } from "@/lib/content";
+"use client";
 
-export default function Footer() {
-  const gh = profile.github.replace(/^https?:\/\//, "");
-  const li = profile.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { href, splitPath, t } from "@/lib/i18n";
+
+type Info = { name: string; email: string; github: string; linkedin: string; locations: Record<string, string> };
+
+export default function Footer({ info }: { info: Info }) {
+  const { lang } = splitPath(usePathname() || "/");
+  const d = t(lang);
+  const gh = info.github.replace(/^https?:\/\//, "");
+  const li = info.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   return (
     <footer className="footer">
       <div className="wrap">
-        <h2>Contact</h2>
+        <h2>{d.footer.contact}</h2>
         <dl className="footer-grid">
           <div>
             <dt>Email</dt>
-            <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+            <dd><a href={`mailto:${info.email}`}>{info.email}</a></dd>
           </div>
           <div>
             <dt>GitHub</dt>
-            <dd><a href={profile.github} target="_blank" rel="noreferrer">{gh}</a></dd>
+            <dd><a href={info.github} target="_blank" rel="noreferrer">{gh}</a></dd>
           </div>
           <div>
             <dt>LinkedIn</dt>
-            <dd><a href={profile.linkedin} target="_blank" rel="noreferrer">{li}</a></dd>
+            <dd><a href={info.linkedin} target="_blank" rel="noreferrer">{li}</a></dd>
           </div>
           <div>
-            <dt>Location</dt>
-            <dd>{profile.location}</dd>
+            <dt>{d.footer.location}</dt>
+            <dd>{info.locations[lang]}</dd>
           </div>
         </dl>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} {profile.name}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {info.name}. All rights reserved.</span>
           <nav>
-            <Link href="/projects/">Projects</Link>
-            <Link href="/blog/">Blog</Link>
+            <Link href={href(lang, "/projects/")}>{d.nav.projects}</Link>
+            <Link href={href(lang, "/blog/")}>{d.nav.blog}</Link>
             <a href="/rss.xml">RSS</a>
             <a href="/admin/">Admin</a>
           </nav>

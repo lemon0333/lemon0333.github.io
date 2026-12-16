@@ -1,0 +1,40 @@
+{
+  "name": "Son Hyunbin",
+  "kr": "손현빈",
+  "handle": "hyunbin",
+  "tagline": "Backend · AI Agent · Cloud Native Engineer",
+  "bio": "I build LLM-powered services and run them on cloud-native infrastructure. I design boundaries where AI makes the call but the system stays in control of execution — and I take responsibility for what's left when things fail.",
+  "aboutTitle": "A backend engineer who\nlets AI decide and keeps\nexecution under control",
+  "intro": [
+    "As a software engineering intern at Epicar, I shipped a ReAct-based AI agent that cut estimate drafting from 10 minutes to 1, and built a PostgreSQL/pgvector RAG Text2SQL system with full observability.",
+    "I've had 16 pull requests merged into Argo CD (including the official Helm chart), the AWS CDK CLI, and Datadog. I enjoy reproducing bugs, narrowing down the cause, and locking the fix in with regression tests.",
+    "I design systems where AI handles judgment while code controls execution, and I care about what remains when things go wrong."
+  ],
+  "hashtags": [
+    "Backend",
+    "AI Agent",
+    "RAG",
+    "Kubernetes",
+    "GitOps",
+    "Observability",
+    "AWS"
+  ],
+  "focus": [
+    "AI Agent · RAG",
+    "Cloud Native · GitOps",
+    "Observability"
+  ],
+  "avatar": "",
+  "location": "Seoul, Korea",
+  "email": "andyhyunbin@gmail.com",
+  "github": "https://github.com/lemon0333",
+  "linkedin": "https://www.linkedin.com/in/hyunbin-son-9669bb2b6/",
+  "currently": [
+    "Kyung Hee University, Computer Science & Applied Mathematics (graduating Feb 2027)",
+    "President, AWS Student Builders Group (Kyung Hee)",
+    "Contributing to Argo CD · AWS CDK · Datadog"
+  ],
+  "host": "cloud",
+  "status": "Open to work · New grad 2027",
+  "headline": "Let AI decide,\nlet systems execute."
+}

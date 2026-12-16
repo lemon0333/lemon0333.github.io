@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/lib/content";
+import { href, type Lang } from "@/lib/i18n";
 
 /** 밝은 배경색이면 글자를 검정으로 */
 export function isLight(hex: string) {
@@ -24,9 +25,9 @@ export function Cover({ p, className = "", showResult = true }: { p: Project; cl
   );
 }
 
-export default function WorkCard({ p }: { p: Project }) {
+export default function WorkCard({ p, lang = "ko" }: { p: Project; lang?: Lang }) {
   return (
-    <Link href={`/projects/${p.slug}/`} className="work">
+    <Link href={href(lang, `/projects/${p.slug}/`)} className="work">
       <Cover p={p} />
       <div className="work-body">
         <span className="cat">{p.category}</span>

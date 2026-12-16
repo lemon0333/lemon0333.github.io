@@ -1,0 +1,158 @@
+{
+  "stats": [
+    {
+      "value": "16",
+      "label": "OSS PR マージ"
+    },
+    {
+      "value": "10→1分",
+      "label": "AI見積自動化"
+    },
+    {
+      "value": "4",
+      "label": "資格"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Language",
+      "items": [
+        "TypeScript (Node.js)",
+        "Python",
+        "Java",
+        "Go"
+      ]
+    },
+    {
+      "group": "Framework",
+      "items": [
+        "Next.js",
+        "FastAPI",
+        "Spring Boot",
+        "NestJS"
+      ]
+    },
+    {
+      "group": "AI / LLM",
+      "items": [
+        "Claude · Bedrock",
+        "RAG (pgvector)",
+        "LangGraph",
+        "ReAct"
+      ]
+    },
+    {
+      "group": "Infra · Cloud",
+      "items": [
+        "AWS",
+        "Terraform",
+        "Kubernetes",
+        "Argo CD",
+        "Docker"
+      ]
+    },
+    {
+      "group": "Observability",
+      "items": [
+        "OpenTelemetry",
+        "Grafana (Tempo/Loki)",
+        "Jaeger",
+        "Datadog"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "org": "Epicar",
+      "role": "SW Engineer Intern",
+      "period": "2026.03 – 2026.06",
+      "note": "インターン · 4ヶ月",
+      "points": [
+        "ReAct ベースの見積自動化AIエージェント — 作成時間 10分 → 1分",
+        "LangGraph + pgvector ハイブリッド検索の RAG Text2SQL",
+        "Bedrock Converse + プロンプトキャッシュで応答 30秒以上 → 3–5秒",
+        "OpenTelemetry · Grafana でオブザーバビリティ構築、NestJS サービス5つを3つに統合"
+      ]
+    },
+    {
+      "org": "慶熙大学校",
+      "role": "Student Web Developer",
+      "period": "2025.07 – 2026.08",
+      "note": "学内Web開発",
+      "points": [
+        "Glamp プログラム、宇宙搭載体研究室のWebサイトを設計・開発・運用"
+      ]
+    }
+  ],
+  "oss": [
+    {
+      "name": "Argo CD",
+      "count": 6,
+      "desc": "公式 Helm チャートの checksum 範囲を修正、TLS ConfigMap を optional 化、マルチソースアプリのプラグイン環境変数バグを修正"
+    },
+    {
+      "name": "AWS CDK CLI",
+      "count": 7,
+      "desc": "cdk diff 検証失敗後に REVIEW_IN_PROGRESS で止まる問題を修正、cdk gc の権限エラーを可視化"
+    },
+    {
+      "name": "Datadog",
+      "count": 3,
+      "desc": "terraform-provider-datadog の恒常的な diff と inconsistent result を修正、dd-trace-go のエラーメッセージを改善"
+    }
+  ],
+  "awards": [
+    {
+      "title": "AI ノーコード MCP ハッカソン S2 · 優秀賞(韓国知能情報社会振興院長賞)",
+      "date": "2025.11"
+    }
+  ],
+  "activities": [
+    {
+      "title": "AWS Student Builders Group(慶熙大)会長",
+      "date": "2026.03 – 2026.12"
+    },
+    {
+      "title": "NIPA OSSCA · Yorkie リードメンティー",
+      "date": "2026.07 – 2026.11"
+    },
+    {
+      "title": "Google Developer Groups on Campus(慶熙大)コアメンバー",
+      "date": "2025.09 – 2025.12"
+    }
+  ],
+  "education": [
+    {
+      "title": "慶熙大学校 コンピュータ工学科・応用数学科(複数専攻)",
+      "date": "2022.03 – 2027.02(予定)"
+    }
+  ],
+  "certs": [
+    "AWS Solutions Architect – Associate",
+    "AWS AI Practitioner",
+    "情報処理技師(韓国)",
+    "SQLD"
+  ],
+  "focus": {
+    "eyebrow": "FOCUS",
+    "title": "AI機能を運用できるサービスへ",
+    "desc": "LLMエージェントや RAG などのAI機能を、Kubernetes・GitOps・オブザーバビリティを備えたインフラ上で、最後まで運用できるサービスに仕上げます。",
+    "items": [
+      {
+        "icon": "🤖",
+        "title": "AI Agent · RAG",
+        "desc": "ReAct エージェント、pgvector ハイブリッド検索、LangGraph パイプライン。判断はLLM、実行はコードが制御します。"
+      },
+      {
+        "icon": "☸️",
+        "title": "Cloud Native · GitOps",
+        "desc": "Kubernetes、Argo CD、Terraform による再現可能なデプロイ。Argo CD 公式 Helm チャートに貢献しました。"
+      },
+      {
+        "icon": "📈",
+        "title": "Observability",
+        "desc": "OpenTelemetry と Grafana Tempo・Loki で遅い箇所を数値で見つけ、アラートで先に気づきます。"
+      }
+    ]
+  }
+}
