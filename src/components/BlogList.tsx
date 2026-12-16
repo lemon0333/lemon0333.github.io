@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import PostCard, { type PostSummary } from "@/components/PostCard";
 
-export default function BlogList({ posts, categories }: { posts: PostSummary[]; categories: { id: string; desc: string }[] }) {
+export default function BlogList({ posts, categories, readLabel, emptyLabel }: { posts: PostSummary[]; categories: { id: string; desc: string }[]; readLabel: string; emptyLabel: string }) {
   const [cat, setCat] = useState("all");
 
   useEffect(() => {
@@ -31,11 +31,11 @@ export default function BlogList({ posts, categories }: { posts: PostSummary[]; 
       {shown.length ? (
         <div className="post-grid">
           {shown.map((p) => (
-            <PostCard key={p.slug} p={p} />
+            <PostCard key={p.slug} p={p} readLabel={readLabel} />
           ))}
         </div>
       ) : (
-        <p className="empty">이 카테고리에는 아직 글이 없어요.</p>
+        <p className="empty">{emptyLabel}</p>
       )}
     </>
   );

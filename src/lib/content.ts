@@ -9,6 +9,11 @@ import hljs from "highlight.js";
 
 import profileJson from "../../content/profile.json";
 import aboutJson from "../../content/about.json";
+import profileEn from "../../content/en/profile.json";
+import aboutEn from "../../content/en/about.json";
+import profileJa from "../../content/ja/profile.json";
+import aboutJa from "../../content/ja/about.json";
+import type { Lang } from "./i18n";
 
 const ROOT = process.cwd();
 const POSTS_DIR = path.join(ROOT, "content/posts");
@@ -16,6 +21,8 @@ const PROJECTS_DIR = path.join(ROOT, "content/projects");
 
 export type Profile = typeof profileJson;
 export const profile: Profile = profileJson;
+const PROFILES: Record<Lang, Profile> = { ko: profileJson, en: { ...profileJson, ...profileEn }, ja: { ...profileJson, ...profileJa } };
+export const getProfile = (lang: Lang = "ko") => PROFILES[lang];
 
 type Dated = { title: string; date: string };
 export type About = {
@@ -30,6 +37,8 @@ export type About = {
   certs: string[];
 };
 export const about = aboutJson as About;
+const ABOUTS: Record<Lang, About> = { ko: aboutJson as About, en: { ...(aboutJson as About), ...(aboutEn as About) }, ja: { ...(aboutJson as About), ...(aboutJa as About) } };
+export const getAbout = (lang: Lang = "ko") => ABOUTS[lang];
 
 const md = new Marked(
   markedHighlight({
@@ -110,8 +119,16 @@ export type Project = {
   html: string;
 };
 
-export function getProjects(): Project[] {
-  return readDir(PROJECTS_DIR)
+/** 언어별 프로젝트: content/<lang>/projects 에 같은 slug 가 있으면 그 번역을, 없으면 한국어 원본을 씁니다. */
+export function getProjects(lang: Lang = "ko"): Project[] {
+  const base = readProjects(PROJECTS_DIR);
+  if (lang === "ko") return base;
+  const tr = new Map(readProjects(path.join(ROOT, "content", lang, "projects")).map((p) => [p.slug, p]));
+  return base.map((p) => tr.get(p.slug) ?? p).sort((a, b) => a.order - b.order);
+}
+
+function readProjects(dir: string): Project[] {
+  return readDir(dir)
     .map(({ data, content, slug }) => ({
       slug,
       title: String(data.title ?? slug),

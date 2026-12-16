@@ -1,0 +1,158 @@
+{
+  "stats": [
+    {
+      "value": "16",
+      "label": "OSS PRs merged"
+    },
+    {
+      "value": "10→1 min",
+      "label": "AI estimate automation"
+    },
+    {
+      "value": "4",
+      "label": "Certifications"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Language",
+      "items": [
+        "TypeScript (Node.js)",
+        "Python",
+        "Java",
+        "Go"
+      ]
+    },
+    {
+      "group": "Framework",
+      "items": [
+        "Next.js",
+        "FastAPI",
+        "Spring Boot",
+        "NestJS"
+      ]
+    },
+    {
+      "group": "AI / LLM",
+      "items": [
+        "Claude · Bedrock",
+        "RAG (pgvector)",
+        "LangGraph",
+        "ReAct"
+      ]
+    },
+    {
+      "group": "Infra · Cloud",
+      "items": [
+        "AWS",
+        "Terraform",
+        "Kubernetes",
+        "Argo CD",
+        "Docker"
+      ]
+    },
+    {
+      "group": "Observability",
+      "items": [
+        "OpenTelemetry",
+        "Grafana (Tempo/Loki)",
+        "Jaeger",
+        "Datadog"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "org": "Epicar",
+      "role": "SW Engineer Intern",
+      "period": "2026.03 – 2026.06",
+      "note": "Intern · 4 months",
+      "points": [
+        "ReAct-based AI agent for estimates — drafting time 10 min → 1 min",
+        "RAG Text2SQL with LangGraph + pgvector hybrid search",
+        "Bedrock Converse + prompt caching: response 30s+ → 3–5s",
+        "Observability with OpenTelemetry · Grafana; merged 5 NestJS services into 3"
+      ]
+    },
+    {
+      "org": "Kyung Hee University",
+      "role": "Student Web Developer",
+      "period": "2025.07 – 2026.08",
+      "note": "Campus web",
+      "points": [
+        "Designed, built and operated the Glamp program and Space Science Instrument Lab websites"
+      ]
+    }
+  ],
+  "oss": [
+    {
+      "name": "Argo CD",
+      "count": 6,
+      "desc": "Narrowed config checksum scope in the official Helm chart, made TLS ConfigMap optional, fixed empty plugin env vars in multi-source apps"
+    },
+    {
+      "name": "AWS CDK CLI",
+      "count": 7,
+      "desc": "Fixed stacks stuck in REVIEW_IN_PROGRESS after a failed cdk diff, surfaced hidden ECR permission errors in cdk gc"
+    },
+    {
+      "name": "Datadog",
+      "count": 3,
+      "desc": "Fixed perpetual diffs and inconsistent-result errors in terraform-provider-datadog; improved dd-trace-go error messages"
+    }
+  ],
+  "awards": [
+    {
+      "title": "AI No-code MCP Hackathon S2 · Excellence Award (NIA President's Award)",
+      "date": "2025.11"
+    }
+  ],
+  "activities": [
+    {
+      "title": "President, AWS Student Builders Group (Kyung Hee)",
+      "date": "2026.03 – 2026.12"
+    },
+    {
+      "title": "NIPA OSSCA · Yorkie lead mentee",
+      "date": "2026.07 – 2026.11"
+    },
+    {
+      "title": "Core member, Google Developer Groups on Campus (Kyung Hee)",
+      "date": "2025.09 – 2025.12"
+    }
+  ],
+  "education": [
+    {
+      "title": "Kyung Hee University — B.S. Computer Science & Applied Mathematics (double major)",
+      "date": "2022.03 – 2027.02 (expected)"
+    }
+  ],
+  "certs": [
+    "AWS Solutions Architect – Associate",
+    "AWS AI Practitioner",
+    "Engineer Information Processing (KR)",
+    "SQLD"
+  ],
+  "focus": {
+    "eyebrow": "FOCUS",
+    "title": "Turning AI features into production services",
+    "desc": "I take AI features like LLM agents and RAG all the way to services that run reliably on infrastructure with Kubernetes, GitOps and observability.",
+    "items": [
+      {
+        "icon": "🤖",
+        "title": "AI Agent · RAG",
+        "desc": "ReAct agents, pgvector hybrid search, LangGraph pipelines. The LLM decides; code controls execution."
+      },
+      {
+        "icon": "☸️",
+        "title": "Cloud Native · GitOps",
+        "desc": "Reproducible deploys with Kubernetes, Argo CD and Terraform. Contributor to the official Argo CD Helm chart."
+      },
+      {
+        "icon": "📈",
+        "title": "Observability",
+        "desc": "Find slow paths with OpenTelemetry and Grafana Tempo·Loki, and get alerted before users notice."
+      }
+    ]
+  }
+}

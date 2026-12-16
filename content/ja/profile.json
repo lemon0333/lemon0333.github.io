@@ -1,0 +1,40 @@
+{
+  "name": "Son Hyunbin",
+  "kr": "孫賢彬",
+  "handle": "hyunbin",
+  "tagline": "Backend · AI Agent · Cloud Native Engineer",
+  "bio": "LLMを活用したサービスを開発し、クラウドネイティブなインフラ上で運用するバックエンドエンジニアです。AIには判断を任せつつ、実行はシステムが制御する境界を設計し、失敗したときに何が残るかまで責任を持つ開発を目指しています。",
+  "aboutTitle": "判断はAIに、\n実行はシステムが制御する\nバックエンドエンジニア",
+  "intro": [
+    "Epicar のソフトウェアエンジニアインターンとして、見積作成を10分から1分に短縮した ReAct ベースのAIエージェントをリリースし、PostgreSQL・pgvector ベースの RAG Text2SQL をオブザーバビリティまで含めて構築しました。",
+    "Argo CD(公式 Helm チャートを含む)、AWS CDK CLI、Datadog のオープンソースに16件のPRがマージされました。バグを再現し、原因を絞り込み、回帰テストで二度と壊れないようにする作業が好きです。",
+    "AIには判断を任せ、実行はコードが制御する設計を大切にし、障害時に何が残るかまで責任を持ちます。"
+  ],
+  "hashtags": [
+    "Backend",
+    "AI Agent",
+    "RAG",
+    "Kubernetes",
+    "GitOps",
+    "Observability",
+    "AWS"
+  ],
+  "focus": [
+    "AI Agent · RAG",
+    "Cloud Native · GitOps",
+    "Observability"
+  ],
+  "avatar": "",
+  "location": "ソウル, 韓国",
+  "email": "andyhyunbin@gmail.com",
+  "github": "https://github.com/lemon0333",
+  "linkedin": "https://www.linkedin.com/in/hyunbin-son-9669bb2b6/",
+  "currently": [
+    "慶熙大学校 コンピュータ工学科・応用数学科(2027年2月卒業予定)",
+    "AWS Student Builders Group(慶熙大)会長",
+    "Argo CD・AWS CDK・Datadog へのオープンソース貢献"
+  ],
+  "host": "cloud",
+  "status": "Open to work · 2027年新卒",
+  "headline": "判断はAIに、\n実行はシステムに。"
+}

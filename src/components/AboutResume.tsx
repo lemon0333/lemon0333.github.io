@@ -1,4 +1,5 @@
-import { about, profile } from "@/lib/content";
+import { getAbout, getProfile } from "@/lib/content";
+import { t, type Lang } from "@/lib/i18n";
 
 const J = (k: string, v: string) => (
   <>
@@ -16,16 +17,19 @@ const JA = (k: string, items: string[], last = false) => (
   </>
 );
 
-export default function AboutResume() {
+export default function AboutResume({ lang = "ko" }: { lang?: Lang }) {
+  const profile = getProfile(lang);
+  const about = getAbout(lang);
+  const d = t(lang).about;
   return (
     <>
       <section className="wrap block" id="about">
         <div className="about">
           <div>
-            <p className="eyebrow">About</p>
+            <p className="eyebrow">{d.eyebrow}</p>
             <h2>{profile.aboutTitle}</h2>
-            {profile.intro.map((t) => (
-              <p key={t}>{t}</p>
+            {profile.intro.map((para) => (
+              <p key={para}>{para}</p>
             ))}
           </div>
           <div className="json-card" aria-label="프로필 요약">
@@ -52,12 +56,12 @@ export default function AboutResume() {
       </section>
 
       <section className="wrap block" id="resume">
-        <p className="eyebrow">Resume</p>
-        <h2 className="sec-title">경력과 기술</h2>
+        <p className="eyebrow">{d.resume}</p>
+        <h2 className="sec-title">{d.resumeTitle}</h2>
         <div className="resume">
           <div>
             <div className="r-group">
-              <h3>Experience</h3>
+              <h3>{d.experience}</h3>
               {about.experience.map((e) => (
                 <div className="r-item" key={e.org}>
                   <span className="when">{e.period}</span>
@@ -75,10 +79,10 @@ export default function AboutResume() {
               ))}
             </div>
             <div className="r-group">
-              <h3>Open Source</h3>
+              <h3>{d.oss}</h3>
               {about.oss.map((o) => (
                 <div className="r-item" key={o.name}>
-                  <span className="when">+{o.count} PRs merged</span>
+                  <span className="when">+{o.count} {d.prs}</span>
                   <div className="what">
                     {o.name}
                     <div className="desc">{o.desc}</div>
@@ -87,7 +91,7 @@ export default function AboutResume() {
               ))}
             </div>
             <div className="r-group">
-              <h3>Activities · Awards</h3>
+              <h3>{d.activities}</h3>
               {[...about.awards, ...about.activities].map((a) => (
                 <div className="r-item" key={a.title}>
                   <span className="when">{a.date}</span>
@@ -98,7 +102,7 @@ export default function AboutResume() {
           </div>
           <aside className="side">
             <div className="side-card">
-              <h4>Skills</h4>
+              <h4>{d.skills}</h4>
               {about.skills.map((s) => (
                 <div className="grp" key={s.group}>
                   <b>{s.group}</b>
@@ -111,7 +115,7 @@ export default function AboutResume() {
               ))}
             </div>
             <div className="side-card">
-              <h4>Certifications</h4>
+              <h4>{d.certs}</h4>
               <div className="tags">
                 {about.certs.map((c) => (
                   <span key={c} className="tag sm green">{c}</span>
@@ -119,7 +123,7 @@ export default function AboutResume() {
               </div>
             </div>
             <div className="side-card">
-              <h4>Education</h4>
+              <h4>{d.education}</h4>
               {about.education.map((e) => (
                 <div className="edu" key={e.title}>
                   <div className="d">{e.date}</div>
