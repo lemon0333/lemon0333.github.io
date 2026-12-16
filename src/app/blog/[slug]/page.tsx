@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Prompt from "@/components/Prompt";
+import { ArrowLeft } from "@/components/Icons";
 import { getPosts } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -27,46 +27,50 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const older = posts[i + 1];
 
   return (
-    <article>
-      <header className="page-head">
-        <Link href="/blog/" className="back">cd ../blog</Link>
-        <Prompt as="p" cwd={`~/blog/${p.category}`} cmd={`cat ${p.slug}.md`} />
-        <h1>{p.title}</h1>
-        {p.summary && <p className="desc">{p.summary}</p>}
-        <div className="meta-line">
-          <span>{p.date}</span>
-          <Link className="cat" href={`/blog/#${p.category}`}>#{p.category}</Link>
-          <span>{p.readingMinutes} min read</span>
-        </div>
-      </header>
-      {p.cover && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.cover} alt="" style={{ borderRadius: 14, border: "1px solid var(--line)", marginTop: 24 }} />
-      )}
-      <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
-      {p.tags.length > 0 && (
-        <div className="tags">
-          {p.tags.map((t) => (
-            <span className="chip" key={t}>{t}</span>
-          ))}
-        </div>
-      )}
-      {(newer || older) && (
-        <nav className="pager" aria-label="이전/다음 글">
-          {older && (
-            <Link href={`/blog/${older.slug}/`}>
-              <span className="k">← older</span>
-              {older.title}
-            </Link>
-          )}
-          {newer && (
-            <Link href={`/blog/${newer.slug}/`} className="next">
-              <span className="k">newer →</span>
-              {newer.title}
-            </Link>
-          )}
-        </nav>
-      )}
-    </article>
+    <div className="wrap">
+      <article className="article">
+        <header className="article-head">
+          <Link href="/blog/" className="back"><ArrowLeft /> Blog</Link>
+          <div className="tags">
+            <Link className="tag sm fill" href={`/blog/#${p.category}`}>{p.category.toUpperCase()}</Link>
+          </div>
+          <h1>{p.title}</h1>
+          {p.summary && <p className="desc">{p.summary}</p>}
+          <div className="meta-line">
+            <span>{p.date}</span>
+            <span>·</span>
+            <span>{p.readingMinutes} min read</span>
+          </div>
+        </header>
+        {p.cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.cover} alt="" style={{ borderRadius: 22, marginTop: 32, width: "100%" }} />
+        )}
+        <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
+        {p.tags.length > 0 && (
+          <div className="tags" style={{ paddingBottom: 28 }}>
+            {p.tags.map((t) => (
+              <span className="tag sm" key={t}>#{t}</span>
+            ))}
+          </div>
+        )}
+        {(newer || older) && (
+          <nav className="pager" aria-label="이전/다음 글">
+            {older && (
+              <Link href={`/blog/${older.slug}/`}>
+                <span className="k">← 이전 글</span>
+                {older.title}
+              </Link>
+            )}
+            {newer && (
+              <Link href={`/blog/${newer.slug}/`} className="next">
+                <span className="k">다음 글 →</span>
+                {newer.title}
+              </Link>
+            )}
+          </nav>
+        )}
+      </article>
+    </div>
   );
 }

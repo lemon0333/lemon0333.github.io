@@ -7,6 +7,8 @@ org: 에픽카
 result: 10분 → 1분
 summary: 차량번호 하나로 사고 견적서 초안을 자동 작성하는 ReAct 기반 에이전트. AI는 다음 행동만 고르고, 실행은 Python이 통제합니다.
 stack: [Python, FastAPI, Claude API, ReAct, SSE]
+color: "#2f4bff"
+mark: "ESTIMATE.AI"
 featured: true
 order: 1
 ---

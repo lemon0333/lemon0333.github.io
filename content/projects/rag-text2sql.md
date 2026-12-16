@@ -7,6 +7,8 @@ org: 에픽카
 result: 30s → 3–5s
 summary: 비개발자가 자연어로 데이터를 직접 조회하는 LangGraph 파이프라인. pgvector 하이브리드 검색과 관측성까지 함께 구축했습니다.
 stack: [Python, LangGraph, PostgreSQL, pgvector, AWS Bedrock, OpenTelemetry, Grafana]
+color: "#111111"
+mark: "TEXT→SQL"
 featured: true
 order: 2
 ---

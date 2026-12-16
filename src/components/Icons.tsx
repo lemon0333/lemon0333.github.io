@@ -7,3 +7,12 @@ export const LinkedInIcon = () => (
 export const MailIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" strokeLinecap="round" /></svg>
 );
+export const ArrowRight = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+);
+export const ArrowLeft = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+);
+export const ArrowDownRight = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 52 52" fill="none" stroke="currentColor" strokeWidth="5" aria-hidden="true"><path d="M8 8l34 34M42 14v28H14" /></svg>
+);

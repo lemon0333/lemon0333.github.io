@@ -78,7 +78,9 @@ collections:
       - { name: result, label: "핵심 성과 (예: 10분 → 1분)", widget: string, required: false }
       - { name: summary, label: 한 줄 요약, widget: text }
       - { name: stack, label: 기술 스택, widget: list, default: [] }
-      - { name: cover, label: 커버 이미지, widget: image, required: false }
+      - { name: color, label: "카드 배경색 (커버 이미지가 없을 때)", widget: color, default: "#2f4bff", required: false }
+      - { name: mark, label: "카드 위 큰 글자 (예: ESTIMATE.AI)", widget: string, required: false }
+      - { name: cover, label: "커버 이미지 (넣으면 색 대신 이미지)", widget: image, required: false }
       - { name: github, label: GitHub 링크, widget: string, required: false }
       - { name: link, label: 데모/배포 링크, widget: string, required: false }
       - { name: featured, label: 홈에 노출, widget: boolean, default: false, required: false }
@@ -97,11 +99,22 @@ collections:
           - { name: kr, label: 이름(한글), widget: string }
           - { name: handle, label: "터미널 사용자명 (hyunbin@…)", widget: string }
           - { name: host, label: "터미널 호스트명 (…@cloud)", widget: string }
+          - { name: eyebrow, label: "히어로 작은 제목 (예: PORTFOLIO)", widget: string }
+          - { name: headlineTop, label: "히어로 첫 줄 (예: Backend & Cloud)", widget: string }
+          - { name: headlineBig, label: "히어로 큰 파란 글자 (예: ENGINEER)", widget: string }
           - { name: tagline, label: 직무 한 줄, widget: string }
-          - { name: bio, label: 소개, widget: text }
+          - { name: bio, label: 히어로 소개, widget: text }
+          - { name: hashtags, label: 히어로 해시태그, widget: list }
+          - { name: badge, label: "회전 배지 문구", widget: string }
+          - { name: marquee, label: "검은 띠 배너 단어", widget: list }
+          - { name: aboutTitle, label: "About 제목 (줄바꿈 가능)", widget: text }
+          - name: intro
+            label: About 문단
+            widget: list
+            field: { name: text, label: 문단, widget: text }
           - { name: focus, label: 관심 분야 칩, widget: list }
           - { name: avatar, label: 프로필 사진, widget: image, required: false }
-          - { name: location, label: 위치, widget: string }
+          - { name: location, label: 위치, widget: string, required: false }
           - { name: email, label: 이메일, widget: string }
           - { name: github, label: GitHub URL, widget: string }
           - { name: linkedin, label: LinkedIn URL, widget: string }
@@ -117,6 +130,13 @@ collections:
             fields:
               - { name: value, label: 값, widget: string }
               - { name: label, label: 설명, widget: string }
+          - name: services
+            label: "파란 섹션 (WHAT I build)"
+            widget: object
+            fields:
+              - { name: title, label: "제목 (예: WHAT I build)", widget: string }
+              - { name: desc, label: 설명, widget: text }
+              - { name: items, label: "스티커 키워드 (최대 10개)", widget: list }
           - name: skills
             label: 기술 스택
             widget: list
@@ -132,6 +152,7 @@ collections:
               - { name: org, label: 회사/기관, widget: string }
               - { name: role, label: 역할, widget: string }
               - { name: period, label: 기간, widget: string }
+              - { name: note, label: "오른쪽 메모 (예: 정규 인턴 · 4개월)", widget: string, required: false }
               - { name: points, label: 주요 내용, widget: list }
           - name: oss
             label: 오픈소스 기여

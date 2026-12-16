@@ -1,21 +1,72 @@
 {
   "stats": [
-    { "value": "16", "label": "OSS PRs merged" },
-    { "value": "10→1분", "label": "AI 견적 자동화" },
-    { "value": "4", "label": "Certifications" }
+    {
+      "value": "16",
+      "label": "OSS PRs merged"
+    },
+    {
+      "value": "10→1분",
+      "label": "AI 견적 자동화"
+    },
+    {
+      "value": "4",
+      "label": "Certifications"
+    }
   ],
   "skills": [
-    { "group": "Language", "items": ["TypeScript (Node.js)", "Python", "Java", "Go"] },
-    { "group": "Framework", "items": ["Next.js", "FastAPI", "Spring Boot", "NestJS"] },
-    { "group": "AI / LLM", "items": ["Claude · Bedrock", "RAG (pgvector)", "LangGraph", "ReAct"] },
-    { "group": "Infra · Cloud", "items": ["AWS", "Terraform", "Kubernetes", "Argo CD", "Docker"] },
-    { "group": "Observability", "items": ["OpenTelemetry", "Grafana (Tempo/Loki)", "Jaeger", "Datadog"] }
+    {
+      "group": "Language",
+      "items": [
+        "TypeScript (Node.js)",
+        "Python",
+        "Java",
+        "Go"
+      ]
+    },
+    {
+      "group": "Framework",
+      "items": [
+        "Next.js",
+        "FastAPI",
+        "Spring Boot",
+        "NestJS"
+      ]
+    },
+    {
+      "group": "AI / LLM",
+      "items": [
+        "Claude · Bedrock",
+        "RAG (pgvector)",
+        "LangGraph",
+        "ReAct"
+      ]
+    },
+    {
+      "group": "Infra · Cloud",
+      "items": [
+        "AWS",
+        "Terraform",
+        "Kubernetes",
+        "Argo CD",
+        "Docker"
+      ]
+    },
+    {
+      "group": "Observability",
+      "items": [
+        "OpenTelemetry",
+        "Grafana (Tempo/Loki)",
+        "Jaeger",
+        "Datadog"
+      ]
+    }
   ],
   "experience": [
     {
       "org": "에픽카",
       "role": "SW Engineer Intern",
       "period": "2026.03 – 2026.06",
+      "note": "정규 인턴 · 4개월",
       "points": [
         "ReAct 기반 견적 자동화 AI 에이전트 — 견적 초안 작성 10분 → 1분",
         "LangGraph + pgvector 하이브리드 검색 RAG Text2SQL",
@@ -27,24 +78,75 @@
       "org": "경희대학교",
       "role": "Student Web Developer",
       "period": "2025.07 – 2026.08",
-      "points": ["교내 Glamp 프로그램, 우주탑재체연구실 웹사이트 설계·개발·운영"]
+      "note": "교내 웹 개발",
+      "points": [
+        "교내 Glamp 프로그램, 우주탑재체연구실 웹사이트 설계·개발·운영"
+      ]
     }
   ],
   "oss": [
-    { "name": "Argo CD", "count": 6, "desc": "공식 Helm 차트 checksum 범위 수정, TLS ConfigMap optional 처리, 멀티소스 플러그인 env 버그 수정" },
-    { "name": "AWS CDK CLI", "count": 7, "desc": "cdk diff 검증 실패 시 REVIEW_IN_PROGRESS 고착 해결, cdk gc 권한 에러 노출" },
-    { "name": "Datadog", "count": 3, "desc": "terraform-provider-datadog 영구 diff · inconsistent result 수정, dd-trace-go 에러 메시지 보강" }
+    {
+      "name": "Argo CD",
+      "count": 6,
+      "desc": "공식 Helm 차트 checksum 범위 수정, TLS ConfigMap optional 처리, 멀티소스 플러그인 env 버그 수정"
+    },
+    {
+      "name": "AWS CDK CLI",
+      "count": 7,
+      "desc": "cdk diff 검증 실패 시 REVIEW_IN_PROGRESS 고착 해결, cdk gc 권한 에러 노출"
+    },
+    {
+      "name": "Datadog",
+      "count": 3,
+      "desc": "terraform-provider-datadog 영구 diff · inconsistent result 수정, dd-trace-go 에러 메시지 보강"
+    }
   ],
   "awards": [
-    { "title": "AI 노코드 MCP 해커톤 시즌 2 · 우수상 (한국지능정보사회진흥원장상)", "date": "2025.11" }
+    {
+      "title": "AI 노코드 MCP 해커톤 시즌 2 · 우수상 (한국지능정보사회진흥원장상)",
+      "date": "2025.11"
+    }
   ],
   "activities": [
-    { "title": "AWS Student Builders Group (경희대) 회장", "date": "2026.03 – 2026.12" },
-    { "title": "NIPA OSSCA · Yorkie 리드 멘티", "date": "2026.07 – 2026.11" },
-    { "title": "Google Developer Groups on Campus (경희대) 코어 멤버", "date": "2025.09 – 2025.12" }
+    {
+      "title": "AWS Student Builders Group (경희대) 회장",
+      "date": "2026.03 – 2026.12"
+    },
+    {
+      "title": "NIPA OSSCA · Yorkie 리드 멘티",
+      "date": "2026.07 – 2026.11"
+    },
+    {
+      "title": "Google Developer Groups on Campus (경희대) 코어 멤버",
+      "date": "2025.09 – 2025.12"
+    }
   ],
   "education": [
-    { "title": "경희대학교 컴퓨터공학과 · 응용수학과 복수전공", "date": "2022.03 – 2027.02 (예정)" }
+    {
+      "title": "경희대학교 컴퓨터공학과 · 응용수학과 복수전공",
+      "date": "2022.03 – 2027.02 (예정)"
+    }
   ],
-  "certs": ["AWS Solutions Architect – Associate", "AWS AI Practitioner", "정보처리기사", "SQLD"]
+  "certs": [
+    "AWS Solutions Architect – Associate",
+    "AWS AI Practitioner",
+    "정보처리기사",
+    "SQLD"
+  ],
+  "services": {
+    "title": "WHAT I build",
+    "desc": "LLM 에이전트와 RAG 같은 AI 기능을, 쿠버네티스·GitOps·관측성이 갖춰진 인프라 위에서 끝까지 운영 가능한 서비스로 만듭니다.",
+    "items": [
+      "AI Agent",
+      "RAG",
+      "Text2SQL",
+      "Kubernetes",
+      "GitOps",
+      "Terraform",
+      "Observability",
+      "FastAPI",
+      "Spring Boot",
+      "AWS"
+    ]
+  }
 }

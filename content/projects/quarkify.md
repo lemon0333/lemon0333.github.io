@@ -7,6 +7,8 @@ org: Personal
 result: 14 languages
 summary: 코드베이스를 폴더 트리로 변환해 에이전트가 파일 전체 대신 ls/rg로 탐색하게 만드는 정적 분석 엔진.
 stack: [Node.js, TypeScript, Static Analysis, CI]
+color: "#7b5cff"
+mark: "quarkify"
 featured: false
 order: 5
 ---
