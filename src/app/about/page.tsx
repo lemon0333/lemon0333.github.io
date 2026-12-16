@@ -7,7 +7,7 @@ export default function About() {
     <>
       <div className="wrap page-head">
         <p className="eyebrow">About</p>
-        <h1 className="big-title" style={{ marginTop: 14 }}>About <em>me</em></h1>
+        <h1>소개</h1>
       </div>
       <AboutResume />
     </>

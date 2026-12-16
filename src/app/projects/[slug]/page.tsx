@@ -28,33 +28,36 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <div className="wrap">
       <article className="article">
         <header className="article-head">
-          <Link href="/projects/" className="back"><ArrowLeft /> All work</Link>
+          <Link href="/projects/" className="back"><ArrowLeft /> 프로젝트 목록</Link>
           <div className="tags">
             {p.category.split("·").map((t) => (
-              <span className="tag sm fill" key={t}>{t.trim().toUpperCase()}</span>
+              <span className="tag sm green" key={t}>{t.trim()}</span>
             ))}
           </div>
           <h1>{p.title}</h1>
           <p className="desc">{p.summary}</p>
-          <dl className="project-facts">
-            {p.result && <div><dt>Result</dt><dd style={{ color: "var(--blue)" }}>{p.result}</dd></div>}
+          <dl className="facts">
+            {p.result && <div><dt>Result</dt><dd style={{ color: "var(--green)" }}>{p.result}</dd></div>}
             {p.org && <div><dt>Where</dt><dd>{p.org}</dd></div>}
             {p.period && <div><dt>When</dt><dd>{p.period}</dd></div>}
           </dl>
           <div className="tags" style={{ marginTop: 18 }}>
             {p.stack.map((s) => (
-              <span className="tag sm" key={s}>{s}</span>
+              <span className="tag" key={s}>{s}</span>
             ))}
-            {p.github && <a className="tag sm fill" href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
-            {p.link && <a className="tag sm fill" href={p.link} target="_blank" rel="noreferrer">Live ↗</a>}
+            {p.github && <a className="tag solid" href={p.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+            {p.link && <a className="tag solid" href={p.link} target="_blank" rel="noreferrer">Live ↗</a>}
           </div>
         </header>
-        <Cover p={p} className="hero-cover" showTags={false} />
+        <Cover p={p} className="hero-cover" showResult={false} />
         <div className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />
       </article>
       <section className="block" style={{ paddingTop: 40 }}>
-        <div className="block-head">
-          <h2 className="big-title" style={{ fontSize: "clamp(36px,5vw,64px)" }}>More <em>work</em></h2>
+        <div className="sec-head">
+          <div>
+            <p className="eyebrow">More</p>
+            <h2 className="sec-title">다른 프로젝트</h2>
+          </div>
         </div>
         <div className="work-grid">
           {others.map((o) => (

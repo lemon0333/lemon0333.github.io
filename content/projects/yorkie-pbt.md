@@ -7,7 +7,7 @@ org: NIPA OSSCA
 result: 반례 발견
 summary: 협업 엔진 Yorkie에 property-based 테스트를 도입해 동시 배열 move 연산의 수렴 불일치를 찾았습니다.
 stack: [TypeScript, Property-based Testing, CRDT]
-color: "#ffd23f"
+color: "#e9f2d0"
 mark: "yorkie"
 featured: false
 order: 6

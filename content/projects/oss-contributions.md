@@ -7,7 +7,7 @@ org: Open Source
 result: 16 PRs merged
 summary: 쿠버네티스 GitOps, IaC, 관측성 도구의 신뢰성 버그를 재현하고 회귀 테스트와 함께 고쳤습니다.
 stack: [TypeScript, Go, Helm, Jest, Kubernetes]
-color: "#ff6a2b"
+color: "#ffd84d"
 mark: "16 PRs"
 featured: true
 order: 3

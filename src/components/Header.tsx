@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV = [
-  { href: "/projects/", label: "Work" },
+  { href: "/projects/", label: "Projects" },
   { href: "/about/", label: "About" },
   { href: "/blog/", label: "Blog" },
 ];
@@ -15,7 +15,8 @@ export default function Header({ kr, email }: { kr: string; email: string }) {
     <header className="header">
       <div className="wrap header-inner">
         <Link href="/" className="logo" aria-label="홈으로">
-          {kr}<i>.</i>
+          <span className="logo-mark" aria-hidden="true">HB</span>
+          <span className="name">{kr}</span>
         </Link>
         <nav className="nav" aria-label="주요 메뉴">
           {NAV.map((n) => (
@@ -23,10 +24,8 @@ export default function Header({ kr, email }: { kr: string; email: string }) {
               {n.label}
             </Link>
           ))}
+          <a className="cta" href={`mailto:${email}`}>Contact</a>
         </nav>
-        <div className="header-cta">
-          <a className="pill-btn" href={`mailto:${email}`}>Let’s talk</a>
-        </div>
       </div>
     </header>
   );

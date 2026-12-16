@@ -1,31 +1,35 @@
 import Link from "next/link";
 import { profile } from "@/lib/content";
-import { ArrowRight } from "./Icons";
 
 export default function Footer() {
+  const gh = profile.github.replace(/^https?:\/\//, "");
+  const li = profile.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   return (
-    <footer className="contact">
+    <footer className="footer">
       <div className="wrap">
-        <p className="eyebrow" style={{ color: "rgba(255,255,255,.6)" }}>Contact</p>
-        <div className="contact-row">
-          <h2 className="big-title">
-            Let’s build<br />
-            <em>together</em>
-          </h2>
-          <div style={{ display: "flex", flexDirection: "column", gap: 18, alignItems: "flex-start" }}>
-            <a className="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <a className="pill-btn" href={`mailto:${profile.email}`}>메일 보내기 <ArrowRight /></a>
-              <a className="pill-btn light" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="pill-btn light" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-            </div>
+        <h2>Contact</h2>
+        <dl className="footer-grid">
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
           </div>
-        </div>
-        <div className="foot">
-          <span>© {new Date().getFullYear()} {profile.kr} · {profile.name}</span>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href={profile.github} target="_blank" rel="noreferrer">{gh}</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href={profile.linkedin} target="_blank" rel="noreferrer">{li}</a></dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>{profile.location}</dd>
+          </div>
+        </dl>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} {profile.name}. All rights reserved.</span>
           <nav>
-            <Link href="/projects/">Work</Link>
-            <Link href="/about/">About</Link>
+            <Link href="/projects/">Projects</Link>
             <Link href="/blog/">Blog</Link>
             <a href="/rss.xml">RSS</a>
             <a href="/admin/">Admin</a>

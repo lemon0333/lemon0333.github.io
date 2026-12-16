@@ -1,119 +1,135 @@
 import { about, profile } from "@/lib/content";
 
+const J = (k: string, v: string) => (
+  <>
+    {"  "}<span className="k">&quot;{k}&quot;</span><span className="pn">: </span><span className="s">&quot;{v}&quot;</span><span className="pn">,</span>{"\n"}
+  </>
+);
+
+const JA = (k: string, items: string[], last = false) => (
+  <>
+    {"  "}<span className="k">&quot;{k}&quot;</span><span className="pn">: [</span>{"\n"}
+    {items.map((it, i) => (
+      <span key={it}>{"    "}<span className="s">&quot;{it}&quot;</span><span className="pn">{i < items.length - 1 ? "," : ""}</span>{"\n"}</span>
+    ))}
+    {"  "}<span className="pn">]{last ? "" : ","}</span>{"\n"}
+  </>
+);
+
 export default function AboutResume() {
   return (
     <>
       <section className="wrap block" id="about">
         <div className="about">
-          <div className="about-photo">
-            {profile.avatar && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={profile.avatar} alt={`${profile.kr} 사진`} />
-            )}
-            <span className="hello">Hello,</span>
-            <span className="im">I’m {profile.kr}</span>
-            {!profile.avatar && <span className="glyph" aria-hidden="true">{"{ }"}</span>}
-            {!profile.avatar && (
-              <div className="stack-lines" aria-hidden="true">
-                TypeScript · Python · Go · Java<br />AWS · Kubernetes · Argo CD
-              </div>
-            )}
-          </div>
           <div>
-            <p className="eyebrow blue">About me</p>
+            <p className="eyebrow">About</p>
             <h2>{profile.aboutTitle}</h2>
             {profile.intro.map((t) => (
               <p key={t}>{t}</p>
             ))}
-            <div className="stats">
-              {about.stats.map((s) => (
-                <div className="stat" key={s.label}>
-                  <div className="v">{s.value}</div>
-                  <div className="l">{s.label}</div>
-                </div>
+          </div>
+          <div className="json-card" aria-label="프로필 요약">
+            <div className="json-bar"><span className="file">profile.json</span><span className="lang">JSON</span></div>
+            <pre>
+              <code>
+                <span className="pn">{"{"}</span>{"\n"}
+                {J("name", `${profile.kr} (${profile.name})`)}
+                {J("role", profile.tagline)}
+                {J("location", profile.location)}
+                {J("education", about.education[0]?.title ?? "")}
+                {JA("focus", profile.hashtags.slice(0, 4))}
+                {JA("now", profile.currently, true)}
+                <span className="pn">{"}"}</span>
+              </code>
+            </pre>
+            <div className="json-foot">
+              {about.certs.map((c) => (
+                <span key={c} className="tag sm lemon">{c}</span>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="resume-wrap" id="resume">
-        <div className="wrap">
-          <h2 className="big-title">Resume <em>&amp; skills</em></h2>
-          <div className="resume">
-            <div className="col">
-              <div>
-                <h3>Experience</h3>
-                {about.experience.map((e) => (
-                  <div className="r-row" key={e.org}>
-                    <span className="when">{e.period}</span>
-                    <div className="what">
-                      {e.org}
-                      <small>{e.role}</small>
-                      <ul>
-                        {e.points.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <span className="note">{e.note}</span>
+      <section className="wrap block" id="resume">
+        <p className="eyebrow">Resume</p>
+        <h2 className="sec-title">경력과 기술</h2>
+        <div className="resume">
+          <div>
+            <div className="r-group">
+              <h3>Experience</h3>
+              {about.experience.map((e) => (
+                <div className="r-item" key={e.org}>
+                  <span className="when">{e.period}</span>
+                  <div className="what">
+                    {e.org}
+                    <small>{e.role}</small>
+                    {e.note && <span className="tag sm">{e.note}</span>}
+                    <ul>
+                      {e.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
                   </div>
-                ))}
-              </div>
-              <div>
-                <h3>Open Source</h3>
-                {about.oss.map((o) => (
-                  <div className="r-row oss-row" key={o.name}>
-                    <span className="when">{o.name}</span>
-                    <div className="what"><small>{o.desc}</small></div>
-                    <span className="count">+{o.count} PR</span>
-                  </div>
-                ))}
-              </div>
-              <div>
-                <h3>Activities &amp; Awards</h3>
-                {[...about.awards, ...about.activities].map((a) => (
-                  <div className="r-row" key={a.title}>
-                    <span className="when" style={{ fontSize: 18 }}>{a.date}</span>
-                    <div className="what" style={{ fontWeight: 600 }}>{a.title}</div>
-                    <span />
-                  </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
-            <aside className="side">
-              {about.skills.map((s, i) => (
-                <div key={s.group}>
-                  <h4>{s.group}</h4>
+            <div className="r-group">
+              <h3>Open Source</h3>
+              {about.oss.map((o) => (
+                <div className="r-item" key={o.name}>
+                  <span className="when">+{o.count} PRs merged</span>
+                  <div className="what">
+                    {o.name}
+                    <div className="desc">{o.desc}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="r-group">
+              <h3>Activities · Awards</h3>
+              {[...about.awards, ...about.activities].map((a) => (
+                <div className="r-item" key={a.title}>
+                  <span className="when">{a.date}</span>
+                  <div className="what" style={{ fontWeight: 600 }}>{a.title}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <aside className="side">
+            <div className="side-card">
+              <h4>Skills</h4>
+              {about.skills.map((s) => (
+                <div className="grp" key={s.group}>
+                  <b>{s.group}</b>
                   <div className="tags">
                     {s.items.map((it) => (
-                      <span key={it} className={`tag ${i === 0 ? "fill" : ""}`}>{it}</span>
+                      <span key={it} className="tag sm">{it}</span>
                     ))}
                   </div>
                 </div>
               ))}
-              <div>
-                <h4>Certifications</h4>
-                <div className="tags">
-                  {about.certs.map((c) => (
-                    <span key={c} className="tag fill">{c}</span>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <h4>Education</h4>
-                {about.education.map((e) => (
-                  <div className="edu-card" key={e.title}>
-                    <span className="tag sm white">{e.date}</span>
-                    <div className="t">{e.title}</div>
-                  </div>
+            </div>
+            <div className="side-card">
+              <h4>Certifications</h4>
+              <div className="tags">
+                {about.certs.map((c) => (
+                  <span key={c} className="tag sm green">{c}</span>
                 ))}
               </div>
-            </aside>
-          </div>
+            </div>
+            <div className="side-card">
+              <h4>Education</h4>
+              {about.education.map((e) => (
+                <div className="edu" key={e.title}>
+                  <div className="d">{e.date}</div>
+                  <div className="t">{e.title}</div>
+                </div>
+              ))}
+            </div>
+          </aside>
         </div>
       </section>
-
     </>
   );
 }

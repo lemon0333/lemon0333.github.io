@@ -9,8 +9,8 @@ export default function Blog() {
     <div className="wrap">
       <header className="page-head">
         <p className="eyebrow">Blog</p>
-        <h1 className="big-title" style={{ marginTop: 14 }}>Dev <em>notes</em></h1>
-        <p className="desc">개발 기록, 트러블슈팅, 그리고 배운 것들.</p>
+        <h1>개발 기록</h1>
+        <p className="sec-desc">개발 기록, 트러블슈팅, 그리고 배운 것들.</p>
       </header>
       <section className="block" style={{ paddingTop: 40 }}>
         <BlogList posts={posts} categories={categories} />
