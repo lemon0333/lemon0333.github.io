@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Admin · 손현빈</title>
+    <link rel="icon" href="/admin/logo.svg" />
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+    <script>
+      // 미리보기 창에 실제 사이트와 같은 글 스타일 적용
+      CMS.registerPreviewStyle("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+      CMS.registerPreviewStyle("/admin/preview.css");
+    </script>
   </body>
 </html>
