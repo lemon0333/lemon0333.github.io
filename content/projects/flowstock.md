@@ -7,9 +7,9 @@ org: Personal
 result: 2.75s → 0.4s
 summary: 홈랩 k3s 클러스터에서 운영하는 뉴스 분석 서비스. 분산 트레이싱으로 병목을 찾아 응답을 7배 줄였습니다.
 stack: [Kotlin, Spring Boot, FastAPI, LangChain, k3s, Traefik, Jaeger]
-color: "#13a26b"
+color: "#3a9d6a"
 mark: "flowstock"
-featured: true
+featured: false
 order: 4
 ---
 

@@ -2,9 +2,6 @@
   "name": "Son Hyunbin",
   "kr": "손현빈",
   "handle": "hyunbin",
-  "eyebrow": "PORTFOLIO",
-  "headlineTop": "Backend & Cloud",
-  "headlineBig": "ENGINEER",
   "tagline": "Backend · AI Agent · Cloud Native Engineer",
   "bio": "LLM 기반 서비스를 만들고, 그걸 클라우드 네이티브 인프라 위에서 운영하는 백엔드 엔지니어입니다. AI에게는 판단을 맡기되 실행은 시스템이 통제하도록 경계를 설계하고, 실패했을 때 무엇이 남는지까지 책임지는 개발을 지향합니다.",
   "aboutTitle": "판단은 AI에게,\n실행은 시스템이 통제하는\n백엔드 엔지니어",
@@ -13,24 +10,14 @@
     "Argo CD(공식 Helm 차트 포함), AWS CDK CLI, Datadog 오픈소스에 PR 16건을 머지했습니다. 버그를 재현하고, 원인을 좁히고, 회귀 테스트로 다시 깨지지 않게 만드는 일을 좋아합니다.",
     "AI에게는 판단을 맡기되 실행은 시스템이 통제하도록 경계를 설계하고, 실패했을 때 무엇이 남는지까지 책임지는 개발을 지향합니다."
   ],
-  "badge": "OPEN TO WORK · 2027 NEW GRAD ·",
   "hashtags": [
-    "#Backend",
-    "#AI_Agent",
-    "#RAG",
-    "#Kubernetes",
-    "#GitOps",
-    "#Observability",
-    "#AWS"
-  ],
-  "marquee": [
-    "BACKEND",
-    "AI AGENT",
-    "KUBERNETES",
-    "OBSERVABILITY",
-    "GITOPS",
-    "AWS",
-    "OPEN SOURCE"
+    "Backend",
+    "AI Agent",
+    "RAG",
+    "Kubernetes",
+    "GitOps",
+    "Observability",
+    "AWS"
   ],
   "focus": [
     "AI Agent · RAG",
@@ -47,5 +34,7 @@
     "AWS Student Builders Group (경희대) 회장",
     "Argo CD · AWS CDK · Datadog 오픈소스 기여 중"
   ],
-  "host": "cloud"
+  "host": "cloud",
+  "status": "Open to work · 2027 신입",
+  "headline": "판단은 AI에게,\n실행은 시스템에게."
 }

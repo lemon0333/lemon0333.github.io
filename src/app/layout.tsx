@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
 };
 
-export const viewport = { themeColor: "#f4f3ee" };
+export const viewport = { themeColor: "#f6f6f1" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

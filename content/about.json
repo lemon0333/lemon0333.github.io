@@ -133,20 +133,26 @@
     "정보처리기사",
     "SQLD"
   ],
-  "services": {
-    "title": "WHAT I build",
+  "focus": {
+    "eyebrow": "FOCUS",
+    "title": "AI 기능을 운영 가능한 서비스로",
     "desc": "LLM 에이전트와 RAG 같은 AI 기능을, 쿠버네티스·GitOps·관측성이 갖춰진 인프라 위에서 끝까지 운영 가능한 서비스로 만듭니다.",
     "items": [
-      "AI Agent",
-      "RAG",
-      "Text2SQL",
-      "Kubernetes",
-      "GitOps",
-      "Terraform",
-      "Observability",
-      "FastAPI",
-      "Spring Boot",
-      "AWS"
+      {
+        "icon": "🤖",
+        "title": "AI Agent · RAG",
+        "desc": "ReAct 에이전트, pgvector 하이브리드 검색, LangGraph 파이프라인. 판단은 LLM, 실행은 코드가 통제합니다."
+      },
+      {
+        "icon": "☸️",
+        "title": "Cloud Native · GitOps",
+        "desc": "Kubernetes, Argo CD, Terraform으로 재현 가능한 배포. Argo CD 공식 Helm 차트에 기여했습니다."
+      },
+      {
+        "icon": "📈",
+        "title": "Observability",
+        "desc": "OpenTelemetry, Grafana Tempo·Loki로 느린 지점을 숫자로 찾고, 알림으로 먼저 알아챕니다."
+      }
     ]
   }
 }

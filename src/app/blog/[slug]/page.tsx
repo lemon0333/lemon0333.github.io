@@ -32,7 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <header className="article-head">
           <Link href="/blog/" className="back"><ArrowLeft /> Blog</Link>
           <div className="tags">
-            <Link className="tag sm fill" href={`/blog/#${p.category}`}>{p.category.toUpperCase()}</Link>
+            <Link className="tag sm green" href={`/blog/#${p.category}`}>{p.category}</Link>
           </div>
           <h1>{p.title}</h1>
           {p.summary && <p className="desc">{p.summary}</p>}

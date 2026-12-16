@@ -1,130 +1,98 @@
 import Link from "next/link";
-import WorkGrid from "@/components/WorkGrid";
+import WorkCard from "@/components/WorkCard";
 import PostCard from "@/components/PostCard";
 import AboutResume from "@/components/AboutResume";
-import { ArrowDownRight, ArrowRight } from "@/components/Icons";
+import { ArrowRight, GitHubIcon, MailIcon } from "@/components/Icons";
 import { about, getPosts, getProjects, profile } from "@/lib/content";
 
-const SHAPES = ["s-blob", "s-circle", "s-star", "s-oct", "s-hex", "s-round", "s-star", "s-circle", "s-blob", "s-oct"];
-const COLORS = ["c-white", "c-dark", "c-soft", "c-dark", "c-soft", "c-white", "c-lemon", "c-white", "c-dark", "c-soft"];
-const SIZES = [150, 132, 128, 112, 128, 140, 136, 126, 134, 112];
-const ROT = [-14, 8, 22, -18, 12, -24, 16, -8, 20, -12];
-
-function Badge({ text }: { text: string }) {
-  return (
-    <div className="badge" aria-hidden="true">
-      <svg viewBox="0 0 120 120">
-        <defs>
-          <path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
-        </defs>
-        <text fontSize="10" fontWeight="700" fontFamily="Space Grotesk, sans-serif">
-          <textPath href="#circle" textLength="286" lengthAdjust="spacing">{text}</textPath>
-        </text>
-      </svg>
-      <span className="star">✱</span>
-    </div>
-  );
-}
-
 export default function Home() {
-  const projects = getProjects();
+  const featured = getProjects().filter((p) => p.featured).slice(0, 6);
   const posts = getPosts().slice(0, 3).map(({ html: _h, ...p }) => p);
-  const marquee = [...profile.marquee, ...profile.marquee];
-  const items = about.services.items.slice(0, 10);
+  const [l1, ...rest] = profile.headline.split("\n");
 
   return (
     <>
       <div className="wrap">
         <section className="hero">
           <div>
-            <p className="eyebrow rise">{profile.eyebrow}</p>
+            <span className="status rise"><span className="dot" />{profile.status}</span>
+            <p className="name rise d1"><b>{profile.kr}</b> · {profile.tagline}</p>
             <h1 className="rise d1">
-              <span className="top">{profile.headlineTop}</span>
-              <span className="big">{profile.headlineBig}</span>
+              {l1}
+              {"\n"}
+              <span className="g">{rest.join("\n")}</span>
             </h1>
-            <div className="rule rise d2" />
             <p className="lead rise d2">{profile.bio}</p>
-            <ArrowDownRight className="arrow rise d3" />
-            <div className="tags rise d3">
-              {profile.hashtags.map((t) => (
-                <span className="tag" key={t}>{t}</span>
-              ))}
+            <div className="actions rise d3">
+              <Link className="btn" href="/projects/">프로젝트 보기 <ArrowRight /></Link>
+              <a className="btn line" href={profile.github} target="_blank" rel="noreferrer"><GitHubIcon /> GitHub</a>
+              <a className="btn line" href={`mailto:${profile.email}`}><MailIcon /> Email</a>
             </div>
           </div>
-          <div className="hero-card rise d2" aria-label="소개 카드">
-            <Badge text={profile.badge} />
-            <div className="mono-big">
-              HB<span style={{ color: "var(--lemon)" }}>.</span>
+          <div className="term rise d2" aria-hidden="true">
+            <div className="term-bar"><i /><i /><i /><span>~/hyunbin — zsh</span></div>
+            <div className="term-body">
+              <div><span className="p">❯</span> whoami</div>
+              <div className="c"># {profile.tagline}</div>
+              <div><span className="p">❯</span> kubectl get skills -o wide</div>
+              <div><span className="k">NAME</span>{"            "}<span className="k">STATUS</span></div>
+              {profile.hashtags.slice(0, 5).map((h) => (
+                <div key={h}>{h.toLowerCase().replace(/\s+/g, "-").padEnd(16, " ")}<span className="ok">Running</span></div>
+              ))}
+              <div><span className="p">❯</span> <span className="caret" /></div>
             </div>
-            <div className="term" aria-hidden="true">
-              <div><span className="p">$</span> whoami</div>
-              <div className="dim">{profile.handle} — {profile.tagline}</div>
-              <div><span className="p">$</span> kubectl get skills</div>
-              <div><span className="ok">●</span> ai-agent&nbsp;&nbsp;<span className="ok">●</span> rag&nbsp;&nbsp;<span className="ok">●</span> gitops&nbsp;&nbsp;<span className="ok">●</span> otel</div>
+          </div>
+        </section>
+
+        <div className="statbar rise d3">
+          {about.stats.map((s) => (
+            <div key={s.label}>
+              <div className="v">{s.value}</div>
+              <div className="l">{s.label}</div>
             </div>
-            <div className="bar" />
+          ))}
+        </div>
+
+        <section className="block">
+          <p className="eyebrow">{about.focus.eyebrow}</p>
+          <h2 className="sec-title">{about.focus.title}</h2>
+          <p className="sec-desc">{about.focus.desc}</p>
+          <div className="focus-grid">
+            {about.focus.items.map((f) => (
+              <div className="focus" key={f.title}>
+                <div className="ic" aria-hidden="true">{f.icon}</div>
+                <h3>{f.title}</h3>
+                <p>{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="block" id="projects">
+          <div className="sec-head">
+            <div>
+              <p className="eyebrow">Projects</p>
+              <h2 className="sec-title">직접 설계하고 운영한 작업</h2>
+            </div>
+            <Link className="arrow-link" href="/projects/">전체 보기 <ArrowRight /></Link>
+          </div>
+          <div className="work-grid">
+            {featured.map((p) => (
+              <WorkCard key={p.slug} p={p} />
+            ))}
           </div>
         </section>
       </div>
 
-      <div className="band-clip" aria-hidden="true"><div className="band">
-        <div className="band-track">
-          {marquee.map((m, i) => (
-            <span key={i}>{m}</span>
-          ))}
-        </div>
-      </div></div>
-
-      <section className="services">
-        <div className="wrap">
-          <div className="services-head">
-            <h2>
-              {about.services.title.split(" ")[0]} {about.services.title.split(" ")[1]}
-              <em>{about.services.title.split(" ").slice(2).join(" ") || "build"}</em>
-            </h2>
-            <div>
-              <p>{about.services.desc}</p>
-              <a className="pill-btn light" href={`mailto:${profile.email}`}>CONTACT</a>
-            </div>
-          </div>
-          <div className="stickers" aria-label="기술 키워드">
-            {items.map((it, i) => (
-              <span
-                key={it}
-                className={`sticker ${SHAPES[i]} ${COLORS[i]}${it.length > 10 ? " long" : ""}`}
-                style={{
-                  left: `${(i * 100) / items.length - 1}%`,
-                  width: SIZES[i],
-                  height: SIZES[i],
-                  transform: `rotate(${ROT[i]}deg)`,
-                  bottom: i % 2 ? -26 : 18,
-                }}
-              >
-                {it}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="wrap block" id="work">
-        <div className="block-head">
-          <div>
-            <h2 className="big-title">Selected <em>work</em></h2>
-            <div className="block-sub">
-              <span className="tag sm fill">{projects.length}</span> 실무 · 오픈소스 · 개인 프로젝트에서 직접 설계하고 끝까지 운영한 작업들입니다.
-            </div>
-          </div>
-        </div>
-        <WorkGrid projects={projects} />
-      </section>
-
       <AboutResume />
 
       <section className="wrap block">
-        <div className="block-head">
-          <h2 className="big-title">Latest <em>notes</em></h2>
-          <Link className="pill-btn ghost" href="/blog/">블로그 전체 보기 <ArrowRight /></Link>
+        <div className="sec-head">
+          <div>
+            <p className="eyebrow">Blog</p>
+            <h2 className="sec-title">최근 글</h2>
+          </div>
+          <Link className="arrow-link" href="/blog/">블로그 전체 보기 <ArrowRight /></Link>
         </div>
         {posts.length ? (
           <div className="post-grid">
