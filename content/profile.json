@@ -1,8 +1,19 @@
 {
   "name": "Son Hyunbin",
   "kr": "손현빈",
-  "tagline": "Backend · AI · Cloud Engineer",
+  "handle": "hyunbin",
+  "host": "cloud",
+  "tagline": "Backend · AI Agent · Cloud Native Engineer",
+  "bio": "LLM 기반 서비스를 만들고, 그걸 클라우드 네이티브 인프라 위에서 운영하는 백엔드 엔지니어입니다. AI에게는 판단을 맡기되 실행은 시스템이 통제하도록 경계를 설계하고, 실패했을 때 무엇이 남는지까지 책임지는 개발을 지향합니다.",
+  "focus": ["AI Agent · RAG", "Cloud Native · GitOps", "Observability"],
+  "avatar": "",
+  "location": "Seoul, Korea",
   "email": "andyhyunbin@gmail.com",
   "github": "https://github.com/lemon0333",
-  "linkedin": "https://www.linkedin.com/in/hyunbin-son-9669bb2b6/"
+  "linkedin": "https://www.linkedin.com/in/hyunbin-son-9669bb2b6/",
+  "currently": [
+    "경희대학교 컴퓨터공학과 · 응용수학과 (2027.02 졸업 예정)",
+    "AWS Student Builders Group (경희대) 회장",
+    "Argo CD · AWS CDK · Datadog 오픈소스 기여 중"
+  ]
 }

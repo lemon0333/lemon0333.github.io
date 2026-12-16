@@ -1,0 +1,10 @@
+body { font-family: "Pretendard Variable", -apple-system, sans-serif; color: #1c1b18; line-height: 1.85; font-size: 16.5px; max-width: 720px; margin: 0 auto; padding: 24px; word-break: keep-all; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.35; }
+h2::before { content: "## "; color: #b88a00; font-family: ui-monospace, Menlo, monospace; font-size: .8em; }
+strong { background: linear-gradient(transparent 62%, #fff4c2 0); }
+a { color: #3466c2; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: .86em; background: #f4f2ec; padding: 1px 6px; border-radius: 6px; }
+pre { background: #16181d; color: #e6e6e6; padding: 18px; border-radius: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 20px 0; padding: 4px 18px; border-left: 3px solid #f5c518; background: #f4f2ec; color: #45443f; }
+img { max-width: 100%; border-radius: 12px; }

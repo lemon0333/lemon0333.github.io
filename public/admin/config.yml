@@ -1,17 +1,93 @@
+# Decap CMS — https://lemon0333.github.io/admin/
+# GitHub 계정으로 로그인 → 저장하면 이 저장소에 커밋 → GitHub Actions 가 자동 재배포 (1~2분)
 backend:
   name: github
   repo: lemon0333/lemon0333.github.io
   branch: master
   base_url: https://decap-oauth.harryhyunbin.workers.dev
+  commit_messages:
+    create: "post: {{collection}} “{{slug}}” 추가"
+    update: "post: {{collection}} “{{slug}}” 수정"
+    delete: "post: {{collection}} “{{slug}}” 삭제"
+    uploadMedia: "media: {{path}} 업로드"
+    deleteMedia: "media: {{path}} 삭제"
+
+site_url: https://lemon0333.github.io
+display_url: https://lemon0333.github.io
+logo_url: /admin/logo.svg
+locale: "ko"
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
-locale: "ko"
-
 collections:
-  - name: profile
-    label: 프로필
+  # ───────── 블로그 글: content/posts/*.md (글 하나 = 파일 하나) ─────────
+  - name: posts
+    label: 블로그 글
+    label_singular: 글
+    folder: content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{fields.slug}}"
+    summary: "{{date}} · [{{category}}] {{title}}{{draft}}"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: 임시저장, field: draft, pattern: true }
+      - { label: cloud, field: category, pattern: cloud }
+      - { label: ai, field: category, pattern: ai }
+    fields:
+      - { name: title, label: 제목, widget: string }
+      - name: slug
+        label: "주소 (영문 소문자·숫자·하이픈)"
+        widget: string
+        hint: "예: k8s-argocd-gitops → /blog/k8s-argocd-gitops/"
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "영문 소문자, 숫자, 하이픈만 쓸 수 있어요"]
+      - { name: date, label: 날짜, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - name: category
+        label: 카테고리
+        widget: select
+        default: dev
+        options: [dev, cloud, ai, cs, oss, log]
+      - { name: tags, label: "태그 (쉼표로 구분)", widget: list, required: false, default: [] }
+      - { name: summary, label: 요약, widget: text, required: false, hint: "목록과 검색 결과에 보이는 한두 문장" }
+      - { name: cover, label: 커버 이미지, widget: image, required: false }
+      - { name: draft, label: "임시저장 (켜면 사이트에 안 보임)", widget: boolean, default: false, required: false }
+      - { name: body, label: 본문, widget: markdown }
+
+  # ───────── 프로젝트: content/projects/*.md ─────────
+  - name: projects
+    label: 프로젝트
+    label_singular: 프로젝트
+    folder: content/projects
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{fields.slug}}"
+    summary: "{{order}}. {{title}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: 제목, widget: string }
+      - name: slug
+        label: "주소 (영문 소문자·숫자·하이픈)"
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "영문 소문자, 숫자, 하이픈만 쓸 수 있어요"]
+      - { name: category, label: "분류 (예: AI · Backend)", widget: string }
+      - { name: org, label: "소속 (예: 에픽카, Personal)", widget: string, required: false }
+      - { name: period, label: "기간 (예: 2026.03 – 2026.06)", widget: string, required: false }
+      - { name: result, label: "핵심 성과 (예: 10분 → 1분)", widget: string, required: false }
+      - { name: summary, label: 한 줄 요약, widget: text }
+      - { name: stack, label: 기술 스택, widget: list, default: [] }
+      - { name: cover, label: 커버 이미지, widget: image, required: false }
+      - { name: github, label: GitHub 링크, widget: string, required: false }
+      - { name: link, label: 데모/배포 링크, widget: string, required: false }
+      - { name: featured, label: 홈에 노출, widget: boolean, default: false, required: false }
+      - { name: order, label: "정렬 순서 (작을수록 앞)", widget: number, value_type: int, default: 10 }
+      - { name: body, label: "상세 (문제 · 접근 · 결과)", widget: markdown }
+
+  # ───────── 사이트 정보 ─────────
+  - name: settings
+    label: 사이트 정보
     files:
       - name: profile
         label: 프로필
@@ -19,77 +95,65 @@ collections:
         fields:
           - { name: name, label: 이름(영문), widget: string }
           - { name: kr, label: 이름(한글), widget: string }
-          - { name: tagline, label: 태그라인, widget: string }
+          - { name: handle, label: "터미널 사용자명 (hyunbin@…)", widget: string }
+          - { name: host, label: "터미널 호스트명 (…@cloud)", widget: string }
+          - { name: tagline, label: 직무 한 줄, widget: string }
+          - { name: bio, label: 소개, widget: text }
+          - { name: focus, label: 관심 분야 칩, widget: list }
+          - { name: avatar, label: 프로필 사진, widget: image, required: false }
+          - { name: location, label: 위치, widget: string }
           - { name: email, label: 이메일, widget: string }
           - { name: github, label: GitHub URL, widget: string }
           - { name: linkedin, label: LinkedIn URL, widget: string }
-
-  - name: about
-    label: About
-    files:
+          - { name: currently, label: "요즘 하는 일 (cat currently.txt)", widget: list }
       - name: about
-        label: About
+        label: 이력 · 기술
         file: content/about.json
         fields:
-          - { name: headline, label: 헤드라인, widget: string }
-          - name: paragraphs
-            label: 소개 문단
+          - name: stats
+            label: 숫자 하이라이트
             widget: list
-            field: { name: text, label: 문단, widget: text }
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { name: value, label: 값, widget: string }
+              - { name: label, label: 설명, widget: string }
           - name: skills
-            label: 스킬
+            label: 기술 스택
             widget: list
+            summary: "{{fields.group}}"
             fields:
               - { name: group, label: 분류, widget: string }
               - { name: items, label: 항목, widget: list }
+          - name: experience
+            label: 경력
+            widget: list
+            summary: "{{fields.org}} · {{fields.role}}"
+            fields:
+              - { name: org, label: 회사/기관, widget: string }
+              - { name: role, label: 역할, widget: string }
+              - { name: period, label: 기간, widget: string }
+              - { name: points, label: 주요 내용, widget: list }
+          - name: oss
+            label: 오픈소스 기여
+            widget: list
+            summary: "{{fields.name}} +{{fields.count}}"
+            fields:
+              - { name: name, label: 프로젝트, widget: string }
+              - { name: count, label: 머지된 PR 수, widget: number, value_type: int }
+              - { name: desc, label: 설명, widget: text }
+          - name: awards
+            label: 수상
+            widget: list
+            summary: "{{fields.date}} {{fields.title}}"
+            fields: [{ name: title, label: 내용, widget: string }, { name: date, label: 날짜, widget: string }]
+          - name: activities
+            label: 대외활동
+            widget: list
+            summary: "{{fields.date}} {{fields.title}}"
+            fields: [{ name: title, label: 내용, widget: string }, { name: date, label: 기간, widget: string }]
+          - name: education
+            label: 학력
+            widget: list
+            summary: "{{fields.title}}"
+            fields: [{ name: title, label: 내용, widget: string }, { name: date, label: 기간, widget: string }]
           - { name: certs, label: 자격증, widget: list }
-          - { name: awards, label: 수상, widget: list }
-          - { name: activities, label: 활동, widget: list }
-          - { name: education, label: 학력, widget: list }
-
-  - name: projects
-    label: 프로젝트
-    files:
-      - name: projects
-        label: 프로젝트 목록
-        file: content/projects.json
-        fields:
-          - name: items
-            label: 프로젝트
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: 제목, widget: string }
-              - { name: tag, label: "태그(예: AI · Backend)", widget: string }
-              - { name: result, label: 성과(강조), widget: string }
-              - { name: resultSub, label: 성과 부가설명, widget: string }
-              - { name: problem, label: 문제, widget: text }
-              - { name: approach, label: 접근, widget: text }
-              - { name: outcome, label: 결과, widget: text }
-              - { name: stack, label: 기술 스택, widget: list }
-              - name: slides
-                label: 슬라이드 (PPT 이미지, 여러 장)
-                widget: list
-                required: false
-                field: { name: image, label: 이미지, widget: image }
-
-  - name: blog
-    label: 블로그
-    files:
-      - name: blog
-        label: 블로그 글
-        file: content/blog.json
-        fields:
-          - name: items
-            label: 글
-            widget: list
-            summary: "{{fields.title}}"
-            fields:
-              - { name: title, label: 제목, widget: string }
-              - name: category
-                label: 카테고리
-                widget: select
-                options: [dev, cs, java, cloud, do]
-              - { name: date, label: 날짜 (YYYY-MM-DD), widget: string }
-              - { name: summary, label: 요약, widget: text }
-              - { name: body, label: 본문, widget: text }

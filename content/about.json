@@ -1,16 +1,50 @@
 {
-  "headline": "AI를 안정적인 서비스로 구현하는 백엔드·클라우드 개발자",
-  "paragraphs": [
-    "성능 문제는 증상이 아니라 병목의 근본 원인에서 진단하고, AI에게는 판단을 맡기되 실행은 시스템이 통제하도록 경계를 설계합니다.",
-    "잘 되는 경우가 아니라 실패했을 때 무엇이 남는지까지 책임지는 개발을 지향합니다."
+  "stats": [
+    { "value": "16", "label": "OSS PRs merged" },
+    { "value": "10→1분", "label": "AI 견적 자동화" },
+    { "value": "4", "label": "Certifications" }
   ],
   "skills": [
-    { "group": "Language", "items": ["Python", "Java", "TypeScript", "SQL"] },
-    { "group": "Backend · AI", "items": ["FastAPI", "Spring", "Claude API", "MCP", "ReAct", "PGVector"] },
-    { "group": "Cloud · Infra", "items": ["AWS (EC2·RDS·SSM)", "Terraform", "Docker", "PostgreSQL", "Git"] }
+    { "group": "Language", "items": ["TypeScript (Node.js)", "Python", "Java", "Go"] },
+    { "group": "Framework", "items": ["Next.js", "FastAPI", "Spring Boot", "NestJS"] },
+    { "group": "AI / LLM", "items": ["Claude · Bedrock", "RAG (pgvector)", "LangGraph", "ReAct"] },
+    { "group": "Infra · Cloud", "items": ["AWS", "Terraform", "Kubernetes", "Argo CD", "Docker"] },
+    { "group": "Observability", "items": ["OpenTelemetry", "Grafana (Tempo/Loki)", "Jaeger", "Datadog"] }
   ],
-  "certs": ["AWS SAA", "AWS AI Practitioner", "SQLD", "TOPCIT Lv.3"],
-  "awards": ["AI NoCode MCP 해커톤 시즌2 · 대상 (2025.11)", "UMC 7기 데모데이 · 우수상 (2025.02)"],
-  "activities": ["AWS Cloud Club (ACC) 4기 회장", "OSSCA · Yorkie 멘티", "GDGoC Core Member", "UMC 7기 Backend"],
-  "education": ["경희대학교 컴퓨터공학과 · 응용수학과 (2022–2026)", "Software Engineer Intern · 에픽카 (2026.03–06)"]
+  "experience": [
+    {
+      "org": "에픽카",
+      "role": "SW Engineer Intern",
+      "period": "2026.03 – 2026.06",
+      "points": [
+        "ReAct 기반 견적 자동화 AI 에이전트 — 견적 초안 작성 10분 → 1분",
+        "LangGraph + pgvector 하이브리드 검색 RAG Text2SQL",
+        "Bedrock Converse + 프롬프트 캐싱으로 응답 30초+ → 3–5초",
+        "OpenTelemetry · Grafana 관측성 구축, NestJS 서비스 5개 → 3개 통합"
+      ]
+    },
+    {
+      "org": "경희대학교",
+      "role": "Student Web Developer",
+      "period": "2025.07 – 2026.08",
+      "points": ["교내 Glamp 프로그램, 우주탑재체연구실 웹사이트 설계·개발·운영"]
+    }
+  ],
+  "oss": [
+    { "name": "Argo CD", "count": 6, "desc": "공식 Helm 차트 checksum 범위 수정, TLS ConfigMap optional 처리, 멀티소스 플러그인 env 버그 수정" },
+    { "name": "AWS CDK CLI", "count": 7, "desc": "cdk diff 검증 실패 시 REVIEW_IN_PROGRESS 고착 해결, cdk gc 권한 에러 노출" },
+    { "name": "Datadog", "count": 3, "desc": "terraform-provider-datadog 영구 diff · inconsistent result 수정, dd-trace-go 에러 메시지 보강" }
+  ],
+  "awards": [
+    { "title": "AI 노코드 MCP 해커톤 시즌 2 · 우수상 (한국지능정보사회진흥원장상)", "date": "2025.11" }
+  ],
+  "activities": [
+    { "title": "AWS Student Builders Group (경희대) 회장", "date": "2026.03 – 2026.12" },
+    { "title": "NIPA OSSCA · Yorkie 리드 멘티", "date": "2026.07 – 2026.11" },
+    { "title": "Google Developer Groups on Campus (경희대) 코어 멤버", "date": "2025.09 – 2025.12" }
+  ],
+  "education": [
+    { "title": "경희대학교 컴퓨터공학과 · 응용수학과 복수전공", "date": "2022.03 – 2027.02 (예정)" }
+  ],
+  "certs": ["AWS Solutions Architect – Associate", "AWS AI Practitioner", "정보처리기사", "SQLD"]
 }
